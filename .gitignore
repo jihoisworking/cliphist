@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+history.json
+cliphist_files/
+.cliphist/

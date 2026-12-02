@@ -1,0 +1,5 @@
+# macOS scripts must keep Unix line endings, or they fail with "bad interpreter".
+*.command text eol=lf
+# Windows scripts are stored with Windows line endings exactly as written (-text = no conversion),
+# so they also work when downloaded as a ZIP. Batch files with labels can break with Unix line endings.
+*.bat -text
