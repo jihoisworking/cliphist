@@ -1,0 +1,41 @@
+name: Release
+
+# Push a tag like v1.0.0 and this builds one zip per OS and attaches them to a GitHub Release.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build per-OS zips
+        run: |
+          mkdir -p dist/cliphist-windows dist/cliphist-macos
+
+          # Windows: program + .bat helpers
+          cp cliphist.py requirements.txt LICENSE README.md dist/cliphist-windows/
+          cp start.bat stop.bat cliphist.bat dist/cliphist-windows/
+
+          # macOS: program + .command helpers (made executable so double-click works)
+          cp cliphist.py requirements.txt LICENSE README.md dist/cliphist-macos/
+          cp start.command stop.command cliphist.command dist/cliphist-macos/
+          chmod +x dist/cliphist-macos/*.command
+
+          cd dist
+          zip -r cliphist-windows.zip cliphist-windows
+          zip -r cliphist-macos.zip cliphist-macos
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ github.ref_name }}" \
+            dist/cliphist-windows.zip dist/cliphist-macos.zip \
+            --title "${{ github.ref_name }}" \
+            --generate-notes

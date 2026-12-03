@@ -4,6 +4,15 @@ A tiny clipboard history tool for Windows and macOS. It quietly records everythi
 
 Lost something you copied a minute ago? Open today's file and it's there.
 
+## Download
+
+Pick the file for your computer:
+
+- **Windows:** [cliphist-windows.zip](https://github.com/jihoisworking/cliphist/releases/latest/download/cliphist-windows.zip)
+- **macOS:** [cliphist-macos.zip](https://github.com/jihoisworking/cliphist/releases/latest/download/cliphist-macos.zip)
+
+Then follow the quick start for your system below. All versions are on the [Releases page](https://github.com/jihoisworking/cliphist/releases).
+
 ## Features
 
 - Records text you copy, in the background, with no window.
@@ -14,7 +23,7 @@ Lost something you copied a minute ago? Open today's file and it's there.
 ## Quick start (Windows)
 
 1. Install [Python 3.8+](https://www.python.org/downloads/). During setup, check **"Add python.exe to PATH"**.
-2. Download this repo (green **Code** button, then **Download ZIP**) and unzip it.
+2. Download **cliphist-windows.zip** (see [Download](#download)) and unzip it.
 3. Double-click **`start.bat`**.
    The first run sets itself up (it takes a few seconds). The window then closes by itself and recording continues in the background.
 4. Copy things as usual.
@@ -28,10 +37,10 @@ Restarting your PC also stops it. Run `start.bat` again after a reboot.
 > macOS support is new and has **not been tested on a real Mac yet**. Please open an issue if something breaks.
 
 1. Make sure Python 3 is installed. Open Terminal and run `python3 --version`. If it is missing, macOS offers to install the developer tools, or you can get Python from [python.org](https://www.python.org/downloads/).
-2. Download this repo (**Code**, then **Download ZIP**) and unzip it.
+2. Download **cliphist-macos.zip** (see [Download](#download)) and unzip it.
 3. Double-click **`start.command`**. It sets itself up on the first run, starts recording in the background, and you can close the window.
    - If macOS says it can't verify the file, right-click `start.command`, choose **Open**, then **Open** again. You only need to do this once per file.
-   - If double-clicking does nothing, run `chmod +x *.command` once in Terminal inside this folder.
+   - If double-clicking does nothing, run `chmod +x *.command` once in Terminal inside the unzipped folder.
 4. Double-click **`cliphist.command`** to open the `cliphist_files` folder with the daily text files.
 5. Double-click **`stop.command`** to stop recording.
 
